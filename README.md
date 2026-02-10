@@ -1,78 +1,73 @@
-# 🏡 NoBrokerz — Visitor Approval App
+#  GatePass – Visitor Approval System
 
-NoBrokerz is a Flutter-based mobile application that simplifies visitor management in residential communities. Inspired by apps like NoBrokerHood, it allows **guards to request entry approvals** and **residents to accept or deny them in real-time**, with optional **pre-approval** features.
-
----
-
-## ✨ Features
-
-### 🛡️ Guard Panel:
-- Request visitor approval using resident house number
-- View and manage the Resident Log Book
-- Receive real-time notifications for approvals/denials
-
-### 🏠 Resident Panel:
-- Login with house number
-- Submit details (name, phone, etc.) on first login
-- View pending visitor requests
-- Approve / Deny requests
-- Pre-approve expected visitors
-- View approval/denial history
+GatePass is a Flutter-based mobile application designed for gated communities to manage visitor entry securely and efficiently.  
+It provides **role-based access** for **Residents** and **Security Guards**, enabling real-time visitor approvals using Firebase.
 
 ---
 
-## 🚀 Tech Stack
+##  Features
 
-| Layer           | Technology                      |
-|----------------|----------------------------------|
-| Frontend       | Flutter                          |
-| Backend        | Firebase Firestore (NoSQL DB)    |
-| Auth / State   | Firebase Auth (Anonymous)        |
-| Notifications  | Firebase Cloud Messaging (FCM)   |
-| UI Components  | Material UI                      |
-| Push Handling  | `firebase_messaging` plugin      |
+###  Resident
+- Pre-approve visitors in advance
+- Approve or deny visitor requests in real time
+- View visitor history (Log Book)
+- Secure login with role validation
 
----
-
-<!--  📱 Screenshots
-
-| Resident Dashboard | Guard Screen |
-|--------------------|--------------|
-| ![Resident UI](path_to_resident_image) | ![Guard UI](path_to_guard_image) |-->
+###  Security (Guard)
+- Request visitor approval by house number
+- Receive instant updates when residents take action
+- View complete visitor request history
+- Simple and intuitive guard dashboard
 
 ---
 
-## 🔧 Project Structure 
+##  Tech Stack
+
+- **Flutter** – Cross-platform mobile development  
+- **Firebase Authentication** – Secure login & role-based access  
+- **Cloud Firestore** – Real-time database for visitor requests  
+- **StreamBuilder** – Live UI updates without refresh  
+- **Material UI** – Clean and responsive design  
+
+---
+
+##  Project Structure (Simplified)
+
+```text
 lib/
-├── guard/
-│ ├── guard_home.dart
-│ └── request_visitor.dart
+├── auth/
+│   ├── resident_login_screen.dart
+│   ├── security_login_screen.dart
+│   └── resident_signup_screen.dart
 ├── resident/
-│ ├── resident_login.dart
-│ ├── dashboard.dart
-│ └── approval_history.dart
-├── widgets/
-│ └── custom_button.dart
+│   ├── resident_home.dart
+│   ├── pre_approval_tab.dart
+│   └── approval_requests_tab.dart
+├── guard/
+│   ├── guard_home.dart
+│   ├── request_approval_screen.dart
+│   └── visitor_request_log_screen.dart
+├── directory/
+│   └── log_book_tab.dart
+├── splash_screen.dart
 └── main.dart
+```
 
+### Learnings from this Project
+-Implemented role-based authentication in Flutter
+-Worked with real-time Firestore streams
+-Managed app state using setState and StreamBuilder
+-Designed scalable and reusable UI components
+-Understood real-world client–server interaction using Firebase
 
+### Future Improvements
+-Push notifications using Firebase Cloud Messaging (FCM)
+-OTP-based authentication
+-Admin dashboard for society management
+-QR-based visitor entry
+-Analytics and reporting for visitor data
 
----
-
-## 🔁 API Integration (Firebase)
-
-- All data (residents, requests, responses) are stored in **Cloud Firestore**.
-- **Push notifications** sent using **Firebase Cloud Messaging (FCM)**.
-- Realtime updates implemented using `StreamBuilder`.
-
-```dart
-StreamBuilder(
-  stream: FirebaseFirestore.instance
-    .collection('visitor_requests')
-    .snapshots(),
-  builder: (context, snapshot) {
-    // Handle request display
-  },
-);
-
-
+### Author
+Rahul Mishra
+LinkedIn: https://www.linkedin.com/in/rahulm1305
+GitHub: https://github.com/RahulM1305
