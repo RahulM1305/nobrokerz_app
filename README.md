@@ -68,6 +68,6 @@ lib/
 -Analytics and reporting for visitor data
 
 ### Author
-Rahul Mishra
-LinkedIn: https://www.linkedin.com/in/rahulm1305
-GitHub: https://github.com/RahulM1305
+-Rahul Mishra
+-LinkedIn: https://www.linkedin.com/in/rahulm1305
+-GitHub: https://github.com/RahulM1305
